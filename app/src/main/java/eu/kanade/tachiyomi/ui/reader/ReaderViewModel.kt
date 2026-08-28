@@ -19,7 +19,6 @@ import eu.kanade.domain.track.interactor.TrackChapter
 import eu.kanade.domain.track.service.TrackPreferences
 import eu.kanade.domain.ui.UiPreferences
 import eu.kanade.presentation.manga.components.ChapterDownloadAction
-import eu.kanade.tachiyomi.data.achievement.ReaderAchievementHandler
 import eu.kanade.tachiyomi.data.database.models.toDomainChapter
 import eu.kanade.tachiyomi.data.download.DownloadManager
 import eu.kanade.tachiyomi.data.download.DownloadProvider
@@ -28,7 +27,7 @@ import eu.kanade.tachiyomi.data.saver.Image
 import eu.kanade.tachiyomi.data.saver.ImageSaver
 import eu.kanade.tachiyomi.data.saver.Location
 import eu.kanade.tachiyomi.data.sync.SyncDataJob
-import eu.kanade.tachiyomi.source.isNsfw
+import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.online.HttpSource
 import eu.kanade.tachiyomi.source.online.MetadataSource
@@ -95,9 +94,6 @@ import tachiyomi.domain.chapter.service.getChapterSort
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.history.interactor.GetNextChapters
 import tachiyomi.domain.history.interactor.UpsertHistory
-import tachiyomi.domain.history.interactor.UpsertHistoryEvent
-import tachiyomi.domain.history.model.HistoryEvent
-import tachiyomi.domain.history.model.HistoryEventKind
 import tachiyomi.domain.history.model.HistoryUpdate
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.GetFlatMetadataById
@@ -131,14 +127,10 @@ class ReaderViewModel @JvmOverloads constructor(
     private val getChaptersByMangaId: GetChaptersByMangaId = Injekt.get(),
     private val getNextChapters: GetNextChapters = Injekt.get(),
     private val upsertHistory: UpsertHistory = Injekt.get(),
-    // KMK -->
-    private val upsertHistoryEvent: UpsertHistoryEvent = Injekt.get(),
-    // KMK <--
     private val updateChapter: UpdateChapter = Injekt.get(),
     private val setMangaViewerFlags: SetMangaViewerFlags = Injekt.get(),
     private val getIncognitoState: GetIncognitoState = Injekt.get(),
     private val libraryPreferences: LibraryPreferences = Injekt.get(),
-    private val achievementHandler: ReaderAchievementHandler = Injekt.get(),
     // SY -->
     private val syncPreferences: SyncPreferences = Injekt.get(),
     private val uiPreferences: UiPreferences = Injekt.get(),
@@ -148,13 +140,6 @@ class ReaderViewModel @JvmOverloads constructor(
     private val getMergedChaptersByMangaId: GetMergedChaptersByMangaId = Injekt.get(),
     // SY <--
 ) : ViewModel() {
-
-    // KMK -->
-    private companion object {
-        /** Cap for one recorded reading session: 24 hours. */
-        const val MAX_EVENT_SESSION_MS = 86_400_000L
-    }
-    // KMK <--
 
     private val mutableState = MutableStateFlow(State())
     val state = mutableState.asStateFlow()
@@ -170,6 +155,12 @@ class ReaderViewModel @JvmOverloads constructor(
 
     val currentChapter: Chapter?
         get() = state.value.currentChapter?.chapter?.toDomainChapter()
+
+    /**
+     * The source of the manga loaded in the reader. Null until it has been resolved.
+     */
+    val source: Source?
+        get() = state.value.source
 
     /**
      * The chapter id of the currently loaded chapter. Used to restore from process kill.
@@ -261,11 +252,6 @@ class ReaderViewModel @JvmOverloads constructor(
      * The time the chapter was started reading
      */
     private var chapterReadStartTime: Long? = null
-
-    // KMK -->
-    /** Whether the reader reached this chapter's last page during the current session. */
-    private var finishedChapterInSession = false
-    // KMK <--
 
     private var chapterToDownload: Download? = null
 
@@ -366,27 +352,7 @@ class ReaderViewModel @JvmOverloads constructor(
             .map(::ReaderChapter)
     }
 
-    // KMK -->
-    /**
-     * Whether the global or the manga's per-extension incognito mode is on. Set in [init] once the manga and its
-     * source are known, so a merged entry can check its child sources.
-     */
-    @Volatile
-    var incognitoMode: Boolean = getIncognitoState.await(null)
-        private set
-    // KMK <--
-
-    // KMK -->
-    /** For Discord Rich Presence: the manga's id and whether its source is NSFW, see [isNsfw]. */
-    @Volatile
-    private var discordNsfw: Pair<Long, Boolean>? = null
-
-    /**
-     * Whether Discord Rich Presence must hide [mangaId]. Worked out when the manga is loaded, because [isNsfw] can
-     * wait on the database and the reader builds its Discord data on the main thread. True until it's known.
-     */
-    fun isNsfwForDiscord(mangaId: Long): Boolean = discordNsfw?.takeIf { it.first == mangaId }?.second ?: true
-    // KMK <--
+    var incognitoMode: Boolean = false
     private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading.get()
 
     init {
@@ -463,8 +429,8 @@ class ReaderViewModel @JvmOverloads constructor(
                 val manga = getManga.await(mangaId)
                 if (manga != null) {
                     // SY -->
-                    sourceManager.isInitialized.first { it }
                     val source = sourceManager.getOrStub(manga.source)
+                    incognitoMode = getIncognitoState.await(manga.source)
                     val metadataSource = source.getMainSource<MetadataSource<*, *>>()
                     val metadata = if (metadataSource != null) {
                         getFlatMetadataById.await(mangaId)?.raise(metadataSource.metaClass)
@@ -488,14 +454,10 @@ class ReaderViewModel @JvmOverloads constructor(
                     val relativeTime = uiPreferences.relativeTime.get()
                     val autoScrollFreq = readerPreferences.autoscrollInterval.get()
                     // SY <--
-                    // KMK -->
-                    // Before the manga is published, so the reader never pairs it with another manga's flag
-                    discordNsfw = manga.id to source.isNsfw(manga.id)
-                    incognitoMode = getIncognitoState.await(manga.source, manga.id)
-                    // KMK <--
                     mutableState.update {
                         it.copy(
                             manga = manga,
+                            source = source,
                             // SY -->
                             meta = metadata,
                             mergedManga = mergedManga,
@@ -676,15 +638,13 @@ class ReaderViewModel @JvmOverloads constructor(
         if (chapter.pageLoader?.isLocal == false) {
             val manga = state.value.mergedManga?.get(chapter.chapter.manga_id) ?: manga ?: return
             val dbChapter = chapter.chapter
-            val isDownloaded = downloadManager.isChapterDownloaded(
+            val source = state.value.source ?: return
+            val isDownloaded = downloadManager.isChapterDownloadedOnDisk(
                 dbChapter.name,
                 dbChapter.scanlator,
                 dbChapter.url,
-                // SY -->
-                manga.ogTitle,
-                // SY <--
-                manga.source,
-                skipCache = true,
+                /* SY --> */ manga.ogTitle /* SY <-- */,
+                source,
             )
             if (isDownloaded) {
                 chapter.state = ReaderChapter.State.Wait
@@ -903,14 +863,7 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     private suspend fun updateChapterProgressOnComplete(readerChapter: ReaderChapter) {
-        // KMK -->
-        finishedChapterInSession = true
-        // KMK <--
-        val wasRead = readerChapter.chapter.read
         readerChapter.chapter.read = true
-        if (!wasRead) {
-            achievementHandler.onChapterRead()
-        }
         // SY -->
         if (manga?.isEhBasedManga() == true) {
             viewModelScope.launchNonCancellable {
@@ -923,17 +876,6 @@ class ReaderViewModel @JvmOverloads constructor(
             }
         }
         // SY <--
-
-        // KMK -->
-        // The reader just reached the last chapter of the series. Only the length milestones
-        // (Long Runner, Ultra Long) may come from this: they describe how long a series is, and
-        // the chapter list already knows that. The finished-manga tiers are driven by tracker
-        // status alone, so catching up here must not report the manga as completed.
-        val isFinalChapter = unfilteredChapterList.none { it.sourceOrder > readerChapter.chapter.source_order }
-        if (isFinalChapter) {
-            achievementHandler.onMangaReadToEnd(totalChapters = unfilteredChapterList.size.toLong())
-        }
-        // KMK <--
 
         updateTrackChapterRead(readerChapter)
         deleteChapterIfNeeded(readerChapter)
@@ -962,9 +904,6 @@ class ReaderViewModel @JvmOverloads constructor(
 
     fun restartReadTimer() {
         chapterReadStartTime = Instant.now().toEpochMilli()
-        // KMK -->
-        finishedChapterInSession = false
-        // KMK <--
     }
 
     /**
@@ -980,30 +919,6 @@ class ReaderViewModel @JvmOverloads constructor(
             chapterReadStartTime = null
 
             upsertHistory.await(HistoryUpdate(chapterId, endTime, sessionReadDuration))
-
-            // KMK -->
-            // Record this session append-only for Statistics/Recap. Instant open-and-close
-            // sessions that never reached the last page are skipped so they cannot inflate
-            // chapter counts; their (zero) time is not worth storing either way.
-            val finished = finishedChapterInSession
-            finishedChapterInSession = false
-            if (sessionReadDuration > 0 || finished) {
-                upsertHistoryEvent.await(
-                    HistoryEvent(
-                        chapterId = chapterId,
-                        mangaId = readerChapter.chapter.manga_id ?: 0L,
-                        readAt = endTime.time,
-                        // One forgotten-open reader must not skew a whole recap.
-                        milliseconds = sessionReadDuration.coerceIn(0, MAX_EVENT_SESSION_MS),
-                        pages = readerChapter.pages?.size ?: 0,
-                        finished = finished,
-                        kind = HistoryEventKind.READ,
-                        chapterUploadAt = readerChapter.chapter.date_upload,
-                        chapterNumber = readerChapter.chapter.chapter_number.toDouble(),
-                    ),
-                )
-            }
-            // KMK <--
         }
     }
 
@@ -1030,13 +945,13 @@ class ReaderViewModel @JvmOverloads constructor(
         return state.value.currentChapter
     }
 
-    fun getSource() = manga?.source?.let { sourceManager.getOrStub(it) } as? HttpSource
+    fun getSource() = state.value.source as? HttpSource
 
     fun getChapterUrl(): String? {
         val sChapter = getCurrentChapter()?.chapter ?: return null
         val source = if (manga?.source == MERGED_SOURCE_ID) {
             state.value.mergedManga?.get(sChapter.manga_id)?.source?.let { sourceId ->
-                sourceManager.getOrStub(sourceId) as? HttpSource
+                runBlocking { sourceManager.getOrStub(sourceId) as? HttpSource }
             }
         } else {
             getSource()
@@ -1103,7 +1018,7 @@ class ReaderViewModel @JvmOverloads constructor(
         // SY -->
         return when {
             resolveDefault && readingMode == ReadingMode.DEFAULT && readerPreferences.useAutoWebtoon.get() -> {
-                manga.defaultReaderType(manga.mangaType(sourceName = sourceManager.get(manga.source)?.name))
+                manga.defaultReaderType(manga.mangaType(sourceName = runBlocking { sourceManager.get(manga.source)?.name }))
                     ?: default
             }
             resolveDefault && readingMode == ReadingMode.DEFAULT -> default
@@ -1566,6 +1481,7 @@ class ReaderViewModel @JvmOverloads constructor(
     @Immutable
     data class State(
         val manga: Manga? = null,
+        val source: Source? = null,
         val viewerChapters: ViewerChapters? = null,
         val bookmarked: Boolean = false,
         val isLoadingAdjacentChapter: Boolean = false,
