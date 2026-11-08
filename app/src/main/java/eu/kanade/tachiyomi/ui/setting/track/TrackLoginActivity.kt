@@ -2,7 +2,7 @@ package eu.kanade.tachiyomi.ui.setting.track
 
 import android.net.Uri
 import androidx.lifecycle.lifecycleScope
-import eu.kanade.tachiyomi.util.system.toast // KMK --> // KMK <--
+import eu.kanade.tachiyomi.util.system.toast
 import kotlinx.coroutines.launch
 
 class TrackLoginActivity : BaseOAuthLoginActivity() {
@@ -25,7 +25,7 @@ class TrackLoginActivity : BaseOAuthLoginActivity() {
             try {
                 when (uri.host) {
                     // KMK -->
-                    "mangabaka-auth" -> handleMangaBaka(data["code"], data["state"])
+                    "comick-auth" -> handleComick(data["code"], data["state"])
                     // KMK <--
                     "anilist-auth" -> handleAniList(data["access_token"])
                     "bangumi-auth" -> handleBangumi(data["code"])
@@ -39,13 +39,16 @@ class TrackLoginActivity : BaseOAuthLoginActivity() {
     }
 
     // KMK -->
-    private suspend fun handleMangaBaka(code: String?, state: String?) {
-        // Ignore malformed or unsolicited callbacks instead of signing the user out.
-        if (code.isNullOrBlank() || state.isNullOrBlank()) return
-        try {
-            trackerManager.mangaBaka.loginWithOAuth(code, state)
-        } catch (e: Exception) {
-            toast(e.message)
+    private suspend fun handleComick(code: String?, state: String?) {
+        val tracker = trackerManager.comick
+        if (code != null && state != null && tracker.verifyOAuthState(state)) {
+            try {
+                tracker.login(code)
+            } catch (e: Exception) {
+                toast(e.message)
+            }
+        } else {
+            tracker.logout()
         }
     }
     // KMK <--
