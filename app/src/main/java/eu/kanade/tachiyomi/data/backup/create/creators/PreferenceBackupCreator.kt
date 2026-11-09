@@ -29,6 +29,10 @@ class PreferenceBackupCreator(
             .withPrivateDiscordAccounts()
             // KMK <--
             .withPrivatePreferences(includePrivatePreferences)
+            // KMK --> Keep Comick's private preferences usable in both Mihon
+            // (tracker ID 12) and Houri (tracker ID 63).
+            .flatMap { it.withComickTrackerIdAliases() }
+        // KMK <--
     }
 
     fun createSource(includePrivatePreferences: Boolean): List<BackupSourcePreferences> {
@@ -73,6 +77,7 @@ class PreferenceBackupCreator(
         }
 
     // KMK -->
+<<<<<<< HEAD
     private fun isSyncAllowedAppState(key: String): Boolean {
         return key in syncAllowedAppStateKeys
     }
@@ -80,5 +85,18 @@ class PreferenceBackupCreator(
     private val syncAllowedAppStateKeys = setOf(
         Preference.appStateKey("trusted_extensions"),
     )
+=======
+    private fun BackupPreference.withComickTrackerIdAliases(): List<BackupPreference> {
+        val comickPreferencePrefixes = listOf(
+            "pref_mangasync_username_",
+            "pref_mangasync_password_",
+            "pref_tracker_auth_expired_",
+            "track_token_",
+        ).map { Preference.privateKey(it) }
+        val prefix = comickPreferencePrefixes.firstOrNull { key.startsWith(it) } ?: return listOf(this)
+        if (key != "${prefix}12") return listOf(this)
+        return listOf(this, copy(key = "${prefix}63"))
+    }
+>>>>>>> 53a5407111 (Make Comick backups compatible with Mihon and Houri)
     // KMK <--
 }
