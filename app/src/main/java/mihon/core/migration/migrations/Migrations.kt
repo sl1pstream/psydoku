@@ -58,7 +58,10 @@ val migrations: List<Migration>
         DisabledRepoMigration(),
         SyncPrefKeyMigration(),
         ChapterUrlHashMigration(),
+<<<<<<< HEAD
         DiscordAccountsPrivateKeyMigration(),
+        ComickTrackerIdMigration(),
+>>>>>>> d875e1c968 (Address Comick tracker review feedback)
         // KMK <--
         InstallationIdMigration(),
     )
