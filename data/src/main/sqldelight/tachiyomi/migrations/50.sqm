@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 -- Append-only reading sessions for Statistics/Recap. Existing `history` keeps only the
 -- latest read time per chapter (accumulating seconds), which cannot be bucketed by
 -- period; each row here is one reader session with its own timestamp, so monthly and
@@ -27,10 +26,9 @@ CREATE INDEX idx_history_event_manga_id ON history_event(manga_id);
 ALTER TABLE history_event RENAME COLUMN seconds TO milliseconds;
 ALTER TABLE history_event ADD COLUMN chapter_number REAL NOT NULL DEFAULT 0;
 -- KMK <--
-=======
 -- KMK --> Migrate Houri's Comick tracker rows (63) to Komikku's tracker ID (12).
 -- Preserve Houri's personal fields and retain the highest saved progress.
-UPDATE manga_sync AS current
+UPDATE manga_sync
 SET
     remote_id = (SELECT old.remote_id FROM manga_sync old WHERE old.manga_id = current.manga_id AND old.sync_id = 63),
     library_id = (SELECT old.library_id FROM manga_sync old WHERE old.manga_id = current.manga_id AND old.sync_id = 63),
@@ -50,12 +48,8 @@ SET
 WHERE current.sync_id = 12
   AND EXISTS (SELECT 1 FROM manga_sync old WHERE old.manga_id = current.manga_id AND old.sync_id = 63);
 
-DELETE FROM manga_sync
-WHERE sync_id = 63
-  AND manga_id IN (SELECT manga_id FROM manga_sync WHERE sync_id = 12);
 
 UPDATE manga_sync
 SET sync_id = 12,
     status = CASE status WHEN 4 THEN 5 WHEN 5 THEN 4 ELSE status END
 WHERE sync_id = 63;
->>>>>>> d875e1c968 (Address Comick tracker review feedback)
