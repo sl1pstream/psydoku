@@ -70,15 +70,12 @@ class PreferenceRestorer(
         val backupCategoriesById = backupCategories?.associateBy { it.id.toString() }.orEmpty()
         val prefs = preferenceStore.getAll()
         toRestore
-<<<<<<< HEAD
-            // KMK --> Skip app-state prefs, except selected ones needed across synced devices.
+        // KMK --> Skip app-state prefs, except selected ones needed across synced devices.
             .filterNot { Preference.isAppState(it.key) && !isSyncAllowedAppState(it.key) }
-=======
             // KMK --> Houri uses Comick tracker ID 63, while Komikku stores
             // the same private preferences under ID 12.
             .map { it.withComickTrackerId(from = 63, to = 12) }
->>>>>>> 53a5407111 (Make Comick backups compatible with Mihon and Houri)
-            // KMK <--
+        // KMK <--
             .forEach { (key, value) ->
                 try {
                     when (value) {
