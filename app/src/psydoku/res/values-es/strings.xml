@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">¡Hola! Soy el desarrollador principal de Psydoku y me gustaría pedirte que apoyes su desarrollo económicamente. Así podré trabajar en Psydoku a tiempo completo, centrarme en arreglar lo importante y añadir todo lo que me pedís.</string>
+    <string name="donationCampaign.paragraph2">Puedes donar a través de Patreon (la mejor opción) u OpenCollective. Si tienes alguna pregunta o quieres utilizar otras opciones de pago no dudes en contactarme a través del servidor de Discord de Psydoku.</string>
+    <string name="donationCampaign.paragraph3">Pase lo que pase los voluntarios y yo seguiremos mejorando Psydoku y seguirá siendo de código abierto.</string>
+    <string name="redundant_extension_message">Esta extensión es redundante y no será usada dentro de esta versión de Psydoku.</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku cuenta ahora mismo con el apoyo de %d+ personas. Os damos las gracias de corazón por hacer que Psydoku mejore día a día.</string>
+</resources>

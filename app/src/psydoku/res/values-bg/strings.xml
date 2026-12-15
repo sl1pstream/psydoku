@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">Здравейте! Аз съм основният разработчик на Psydoku и бих искал да ви помоля да обмислите финансова подкрепа за проекта. При достатъчно подкрепа ще мога да се занимавам с Psydoku на пълен работен ден и да се съсредоточа както върху отдавна съществуващи проблеми, така и върху силно желани от потребителите функции.</string>
+    <string name="donationCampaign.paragraph2">Можете да направите дарение чрез Patreon (за предпочитане) или OpenCollective. Ако имате въпроси или желаете да окажете подкрепа чрез алтернативни методи, не се колебайте да се свържете с мен в Discord сървъра на Psydoku.</string>
+    <string name="donationCampaign.paragraph3">Въпреки това, Psydoku ще продължи да се поддържа от мен и доброволците и ще остане с отворен код.</string>
+    <string name="information_webview_required">WebView е необходим за Psydoku</string>
+    <string name="supportUsScreen.currentlySupportedBy">В момента Psydoku се подкрепя от %d+ патрони. Искаме да благодарим на всеки един от вас. Нека заедно направим Psydoku още по-добър.</string>
+    <string name="untrusted_extension_message">Следното разширение имаше непотвърден сертификат и не беше активирано. \n \nЗлонамереното разширение може да види всичката информация за вход в системата на Psydoku или да компилира неблагонадежден код. \n \nПотвърждавайки този сертификат, вие приемате тези рискове.</string>
+</resources>

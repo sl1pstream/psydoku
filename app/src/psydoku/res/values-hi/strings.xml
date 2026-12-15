@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">नमस्ते! मैं Psydoku का मुख्य डेवलपर हूँ और मैं आपसे इसके विकास में आर्थिक रूप से सहयोग करने पर विचार करने का अनुरोध करना चाहता हूँ। पर्याप्त समर्थन मिलने पर, मैं Psydoku पर पूर्णकालिक रूप से काम कर पाऊँगा और लंबे समय से चली आ रही समस्याओं के साथ-साथ उपयोगकर्ताओं द्वारा सबसे अधिक अनुरोध की गई सुविधाओं पर भी ध्यान दे पाऊँगा।</string>
+    <string name="donationCampaign.paragraph2">आप Patreon (पसंदीदा) या OpenCollective के माध्यम से दान कर सकते हैं। यदि आपके कोई प्रश्न हैं या आप किसी वैकल्पिक तरीके से समर्थन करना चाहते हैं, तो बेझिझक Psydoku के Discord सर्वर के माध्यम से मुझसे संपर्क करें।</string>
+    <string name="donationCampaign.paragraph3">चाहे कुछ भी हो, Psydoku का रखरखाव मेरे और स्वयंसेवकों द्वारा जारी रहेगा और यह ओपन सोर्स बना रहेगा।</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku को वर्तमान में %d+ पैट्रन्स का समर्थन प्राप्त है। हम आप सभी में से हर एक को धन्यवाद देना चाहते हैं। आइए, मिलकर Psydoku को और भी बेहतर बनाएं।</string>
+</resources>

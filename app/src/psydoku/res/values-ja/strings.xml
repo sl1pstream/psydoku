@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discord_app_description">Psydoku - 漫画リーダーアプリ</string>
+    <string name="donationCampaign.paragraph1">こんにちは！Psydoku のメイン開発者です。Psydoku の開発を資金面でご支援いただけないでしょうか。十分なご支援をいただければ、Psydoku の開発に専念し、長年の課題解決や多くのユーザーから要望のあった機能開発に集中できるようになります。</string>
+    <string name="donationCampaign.paragraph2">寄付は Patreon（推奨）または OpenCollective を通じて行うことができます。ご質問がある場合や、別の方法で支援をご希望の場合は、Psydoku の Discord サーバーからお気軽にご連絡ください。</string>
+    <string name="donationCampaign.paragraph3">いずれにせよ、Psydoku は私とボランティアによって引き続きメンテナンスされ、オープンソースのまま維持されます。</string>
+    <string name="redundant_extension_message">この拡張機能は不要であり、このバージョンの Psydoku では使用されません。</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku は現在、%d 人以上の支援者の方々にご支援いただいています。皆様一人ひとりに心より感謝申し上げます。共に Psydoku をさらに素晴らしいものにしていきましょう。</string>
+</resources>

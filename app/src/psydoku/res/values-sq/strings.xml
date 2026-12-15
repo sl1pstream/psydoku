@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="information_webview_required">WebView kërkohet për Psydoku</string>
+    <string name="untrusted_extension_message">Kjo shtesë u nënshkrua me një certifikatë të pabesueshme dhe nuk u aktivizua. \n \n Një shtesë me qëllim të keq mund të lexojë çdo kredencial identifikimi të ruajtur në Psydoku ose të ekzekutojë kod arbitrar. \n \n Duke i besuar kësaj certifikate ju i pranoni këto rreziqe.</string>
+</resources>

@@ -2,4 +2,13 @@
 <resources>
     <string name="app_name" translatable="false">Psydoku</string>
     <string name="discord_app_description">Psydoku - a manga reader app</string>
+    <string name="redundant_extension_message">This extension is redundant and will not be used inside this version of Psydoku.</string>
+    <string name="pref_keep_alive">Keep Psydoku running</string>
+    <string name="keep_alive_dialog_title">Keep Psydoku running?</string>
+    <string name="keep_alive_notification_title">Psydoku is running</string>
+    <string name="keep_alive_channel">Keep Psydoku running</string>
+    <string name="achievement_five_thousand_title">Psydoku Legend</string>
+    <string name="achievement_library_1000_title">Psydoku Akashic</string>
+    <string name="share_card_footer">Shared with Psydoku</string>
+    <string name="pref_share_card_footer_summary">Show "Shared with Psydoku" at the bottom of the card. When off, the space is used for more description lines.</string>
 </resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discord_app_description">Psydoku - 一款漫画阅读应用</string>
+    <string name="donationCampaign.paragraph1">你好！我是 Psydoku 的首席开发者，恳请你考虑为 Psydoku 的开发工作给予资金方面的支持。有了足够的资金支持，我就能全职投入 Psydoku 的开发，专注于解决长期存在的问题以及用户呼声很高的功能。</string>
+    <string name="donationCampaign.paragraph2">您可以通过 Patreon（首选）或 OpenCollective 进行捐赠。如果您有任何疑问，或者希望使用其他方式提供支持，欢迎通过 Psydoku 的 Discord 服务器联系我。</string>
+    <string name="donationCampaign.paragraph3">无论如何，Psydoku 仍将由我和志愿者们继续维护，并且会保持开源。</string>
+    <string name="redundant_extension_message">此插件已废弃，将不会在此版本的 Psydoku 上工作。</string>
+    <string name="supportUsScreen.currentlySupportedBy">目前 Psydoku 已获得 %d+ 位赞助者的支持。我们衷心感谢大家。让我们携手把 Psydoku 办得更出色。</string>
+</resources>

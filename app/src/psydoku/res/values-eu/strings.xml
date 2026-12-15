@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">Kaixo! Psydokuen atzean dagoen garatzaile nagusia naiz, eta haren garapena ekonomikoki babestea aztertzeko eskatu nahi nizuke. Laguntza nahikoarekin, Psydokuen denbora osoz lan egin ahal izango dut eta arazo zaharretan zein oso eskatutako funtzioetan zentratu ahal izango naiz.</string>
+    <string name="donationCampaign.paragraph2">Patreon (hobetsia) edo OpenCollective bitartez dirua eman dezakezu. Galderarik baduzu edo beste metodo batzuk erabiliz lagundu nahi baduzu, jar zaitez nirekin harremanetan Psydokuen Discord zerbitzariaren bitartez.</string>
+    <string name="donationCampaign.paragraph3">Nolanahi ere, Psydoku boluntarioek eta nik mantentzen jarraituko dugu, eta kode irekikoa izaten jarraituko du.</string>
+    <string name="information_webview_required">WebView beharrezkoa da Psydoku-rentzat</string>
+    <string name="supportUsScreen.currentlySupportedBy">Gaur egun %d+ mezenasek babesten dute Psydoku. Eskerrak eman nahi dizkizuegu guztioi. Psydoku are hobea egin dezagun elkarrekin.</string>
+</resources>

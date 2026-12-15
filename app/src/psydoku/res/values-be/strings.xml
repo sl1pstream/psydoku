@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">Вітаю! Я — галоўны распрацоўшчык Psydoku, і хачу папрасіць вас падтрымаць праект фінансава. Маючы дастаткова падтрымкі, я змагу працаваць над Psydoku на поўную стаўку і засяродзіцца як на даўніх хібах, так і на функцыях, пра якія вы даўно прасілі.</string>
+    <string name="donationCampaign.paragraph2">Вы можаце падтрымаць праект праз Patreon (рэкамендуецца) ці OpenCollective. Калі ў вас ёсць пытанні або вы хочаце скарыстацца іншымі спосабамі падтрымкі, пішыце мне на Discord-сервер Psydoku.</string>
+    <string name="donationCampaign.paragraph3">Незалежна ад гэтага, Psydoku застанецца праграмай з адкрытым кодам, і я разам з валанцёрамі працягну працаваць над ёй.</string>
+    <string name="supportUsScreen.currentlySupportedBy">Зараз Psydoku падтрымліваюць %d+ спонсараў. Мы ўдзячныя кожнаму з вас. Зробім Psydoku яшчэ лепей разам.</string>
+</resources>

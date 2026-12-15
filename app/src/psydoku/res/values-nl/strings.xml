@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">Hoi! Ik ben de hoofddeveloper van Psydoku en ik wil je vragen om te overwegen de ontwikkeling financieel te ondersteunen. Met genoeg steun zal ik voltijds aan Psydoku kunnen werken en mij kunnen focussen op lang bestaande problemen alsook veelgevraagde functies.</string>
+    <string name="donationCampaign.paragraph2">Je kan doneren via Patreon (bij voorkeur) of OpenCollective. Als je vragen hebt of op een andere manier wil steunen, kan je altijd naar mij uitreiken via Psydoku\'s Discord server.</string>
+    <string name="donationCampaign.paragraph3">Hoe dan ook, Psydoku zal blijven onderhouden worden door mij en de vrijwilligers, en het zal open source blijven.</string>
+    <string name="information_webview_required">WebView is vereist voor Psydoku</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku wordt op dit moment gesteund door %d+ donateurs. Wij willen ieder van jullie bedanken. Laten we Psydoku samen nog beter maken.</string>
+</resources>

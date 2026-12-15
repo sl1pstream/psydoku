@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="information_webview_required">Psydoku necesita WebView</string>
+    <string name="untrusted_extension_message">Unha extensión maliciosa podería ler calquera credencial de inicio de sesión gardada en Psydoku ou executar calquera tipo de código. \n \nSe confías nesta extensión, aceptas estes riscos.</string>
+</resources>

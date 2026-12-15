@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="donationCampaign.paragraph1">Pozdrav! Ja sam glavni programer Psydokua i želim te zamoliti da razmisliš o financijskoj potpori njegovom razvoju. Uz dovoljno podrške, moći ću raditi na Psydokuu puno radno vrijeme i usredotočiti se na dugogodišnje probleme, kao i na vrlo tražene funkcije.</string>
+    <string name="donationCampaign.paragraph2">Možeš donirati putem Patreona (preferiran način) ili putem OpenCollective-a. Ako imaš pitanja ili želiš podržati korištenje alternativnih načina, slobodno me kontaktiraj putem Psydokuovog Discord servera.</string>
+    <string name="donationCampaign.paragraph3">Bez obzira na to, volonteri i ja ćemo i dalje održavati Psydoku, i ostat će otvorenog koda.</string>
+    <string name="redundant_extension_message">Ovo proširenje je redundantno i neće se koristiti unutar ove Psydoku verzije.</string>
+    <string name="supportUsScreen.currentlySupportedBy">Trenutačno više od %d pokrovitelja podržavaju Psydoku. Želimo se zahvaliti svakome od vas. Učinimo Psydoku zajedno još boljim.</string>
+</resources>

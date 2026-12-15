@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discord_app_description">Psydoku - une application de lecture de mangas</string>
+    <string name="donationCampaign.paragraph1">Salut ! Je suis le développeur principal derrière Psydoku, et je voudrais vous proposer de soutenir financièrement le développement. Avec suffisement de soutient, je serais capable de travailler sur Psydoku à plein temps pour corriger les bugs long-terme et ajouter les fonctionnalités les plus demandées.</string>
+    <string name="donationCampaign.paragraph2">Vous pouvez donner soit via Patreon (de préférence) soit via OpenCollective. Si vous avez une question ou que vous souhaitez donner via une autre méthode, venez m\'en parler sur le serveur Discord de Psydoku.</string>
+    <string name="donationCampaign.paragraph3">Quoi qu\'il en soit, Psydoku continuera d\'être maintenu par les contributeurs et moi-même, et restera open-source.</string>
+    <string name="redundant_extension_message">Cette extension est redondante et ne sera pas utilisée dans cette version de Psydoku.</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku est actuellement soutenu par %d+ donnateurs. Nous souhaitons remercier chacun d\'entre vous. Rendons Psydoku encore meilleur tous ensemble.</string>
+</resources>

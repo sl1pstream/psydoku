@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="redundant_extension_message">هذا المصدر زائد عن الحاجة ولن يتم استخدامه داخل هذا الإصدار من Psydoku.</string>
+</resources>

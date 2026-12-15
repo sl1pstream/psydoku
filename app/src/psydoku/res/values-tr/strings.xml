@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="discord_app_description">Psydoku - manga okuma uygulaması</string>
+    <string name="donationCampaign.paragraph1">Merhaba! Ben, Psydoku\'un ana geliştiricisiyim ve geliştirme sürecine maddi olarak destek olmayı düşünmenizi isterim. Yeterli destek olursa Psydoku üzerinde tam zamanlı olarak çalışabilirim ve uzun zamandır olan sorunlara ve çok istenen özelliklere odaklanabilirim.</string>
+    <string name="donationCampaign.paragraph2">Patreon (tercih edilen) veya OpenCollective üzerinden bağışta bulunabilirsiniz. Sorularınız varsa veya başka bir yolla destek olmak isterseniz Psydoku\'un Discord sunucusu üzerinden bana ulaşmaktan çekinmeyin.</string>
+    <string name="donationCampaign.paragraph3">Ancak ne olursa olsun Psydoku, ben ve gönüllü insanlar tarafından geliştirilmeye devam edecek ve açık kaynak kodlu olarak kalacaktır.</string>
+    <string name="redundant_extension_message">Bu eklenti Psydoku\'nin bu versiyonunda kullanılmayacaktır.</string>
+    <string name="supportUsScreen.currentlySupportedBy">Psydoku, şu anda %d+ patron tarafından desteklenmektedir. Her birinize ayrı olarak teşekkür etmek istiyoruz. Hadi Psydoku\'u birlikte daha iyi yapalım.</string>
+</resources>
