@@ -185,6 +185,10 @@ Thank you to all the people who have contributed to Komikku, Mihon/Tachiyomi and
 
 The developer(s) of this application does not have any affiliation with the content providers available, and this application hosts zero content.
 
+### Artwork note
+
+The Psyduck imagery used for this app's icon and branding (the illustration of Psyduck reading a newspaper) is not my work. All rights to that artwork are reserved by their respective holders. I am in no way, shape, or form trying to take credit for work that does not belong to me, nor do I intend to profit because of said work appearing in this app; it is used here purely as personal branding for this unofficial build.
+
 <div align="left">
 
 ## License
