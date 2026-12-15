@@ -99,12 +99,15 @@ class AppUpdateChecker(
 
 val GITHUB_REPO: String by lazy { getGithubRepo() }
 
+// KMK -->
+// Psydoku: point the update checker at the Psydoku repo (both stable and preview/peek paths)
 fun getGithubRepo(peekIntoPreview: Boolean = false): String =
     if (isPreviewBuildType || peekIntoPreview) {
-        "komikku-app/komikku-preview"
+        "sl1pstream/psydoku"
     } else {
-        "komikku-app/komikku"
+        "sl1pstream/psydoku"
     }
+// KMK <--
 
 val RELEASE_TAG: String by lazy { getReleaseTag() }
 
