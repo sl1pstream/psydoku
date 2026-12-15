@@ -167,7 +167,9 @@ git merge source/integration/search-trackers
 
 APKs land in `app/build/outputs/apk/psydoku/releaseTest/`; sign the `*-unsigned.apk`
 outputs with `apksigner` (debug keystore for test builds) to produce installable
-`*-signed.apk` files.
+`*-signed.apk` files. The `psydoku` flavor appends the build date/time to the version
+name (e.g. `1.14.2.202612151657`), based on whatever version the bridged integration
+branch carries.
 
 <div align="center">
 

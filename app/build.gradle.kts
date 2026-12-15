@@ -3,6 +3,8 @@ import mihon.gradle.getBuildTime
 import mihon.gradle.getLatestCommitCount
 import mihon.gradle.getLatestCommitSha
 import mihon.gradle.tasks.ReplaceShortcutsPlaceholderTask
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 plugins {
     alias(mihonx.plugins.android.application)
@@ -43,12 +45,17 @@ android {
     }
 
     // KMK -->
+    val psydokuBaseVersionName = defaultConfig.versionName
+    val psydokuBuildTimestamp = LocalDateTime.now()
+        .format(DateTimeFormatter.ofPattern("yyyyMMddHHmm"))
     flavorDimensions += "brand"
 
     productFlavors {
         create("psydoku") {
             dimension = "brand"
             applicationId = "app.psydoku"
+            // e.g. 1.14.2 -> 1.14.2.202612151657 (build date/time, 24h local time)
+            versionName = "$psydokuBaseVersionName.$psydokuBuildTimestamp"
         }
     }
     // KMK <--
