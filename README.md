@@ -5,6 +5,18 @@
 > a fork of [komikku-app/komikku](https://github.com/komikku-app/komikku).
 > For the app itself, its features and its documentation, see the upstream project.
 
+## Psydoku branding (this repository)
+
+This repository is a downstream branding repo, not a GitHub fork. Its `main` branch
+bridges in `integration/search-trackers` from
+[sl1pstream/komikku-testing](https://github.com/sl1pstream/komikku-testing) (the `source`
+remote) and applies Psydoku branding on top: the `psydoku` product flavor
+(`applicationId = "app.psydoku"`) and the `app/src/psydoku/` resource overlay (app name,
+launcher icon — placeholder artwork). Because the branding lives in the flavor overlay,
+bridging merges never overwrite it. Build the branded test APKs with
+`./gradlew assemblePsydokuReleaseTest`. The integration history and instructions below
+describe the source branch this repository mirrors.
+
 This branch is **not** a feature branch. It is a disposable, on-demand build target whose
 only job is to combine the fork's `master` with in-flight feature and fix branches into a
 single installable APK, so they can be tested together before any of them is merged upstream.

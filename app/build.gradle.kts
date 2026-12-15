@@ -42,6 +42,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // KMK -->
+    flavorDimensions += "brand"
+
+    productFlavors {
+        create("psydoku") {
+            dimension = "brand"
+            applicationId = "app.psydoku"
+        }
+    }
+    // KMK <--
+
     buildTypes {
         val debug = getByName("debug") {
             applicationIdSuffix = ".dev"
