@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -256,16 +254,15 @@ class AboutScreen : Screen() {
                             .padding(vertical = 8.dp),
                         horizontalArrangement = Arrangement.Center,
                     ) {
-                        LinkIcon(
-                            label = stringResource(MR.strings.website),
-                            icon = Icons.Outlined.Public,
-                            url = "https://komikku-app.github.io",
-                        )
+                        // KMK -->
+                        // Psydoku downstream branding: Discord/GitHub point at Psydoku's
+                        // own community/repo and there is no website icon. Keep on bridges.
                         LinkIcon(
                             label = "Discord",
                             icon = CustomIcons.Discord,
-                            url = "https://discord.gg/85jB7V5AJR",
+                            url = "https://discord.gg/B4kKZNHCcz",
                         )
+                        // KMK <--
                         // LinkIcon(
                         //     label = "X",
                         //     icon = CustomIcons.X,
@@ -281,11 +278,13 @@ class AboutScreen : Screen() {
                         //     icon = CustomIcons.Reddit,
                         //     url = "https://www.reddit.com/r/mihonapp",
                         // )
+                        // KMK -->
                         LinkIcon(
                             label = "GitHub",
                             icon = CustomIcons.Github,
-                            url = "https://github.com/komikku-app",
+                            url = "https://github.com/sl1pstream/psydoku",
                         )
+                        // KMK <--
                     }
                 }
             }
