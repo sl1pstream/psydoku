@@ -21,7 +21,7 @@ fun LogoHeader() {
     ) {
         // KMK -->
         Image(
-            painter = painterResource(R.drawable.ic_komikku),
+            painter = painterResource(R.drawable.ic_psydoku_logo),
             contentDescription = null,
             modifier = Modifier
                 .padding(vertical = 56.dp)
