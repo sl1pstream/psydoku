@@ -47,14 +47,15 @@ android {
     // KMK -->
     val psydokuBaseVersionName = defaultConfig.versionName
     val psydokuBuildTimestamp = LocalDateTime.now()
-        .format(DateTimeFormatter.ofPattern("yyyyMMddHHmm"))
+        .format(DateTimeFormatter.ofPattern("yyyyMMdd.HHmm"))
     flavorDimensions += "brand"
 
     productFlavors {
         create("psydoku") {
             dimension = "brand"
             applicationId = "app.psydoku"
-            // e.g. 1.14.2 -> 1.14.2.202612151657 (build date/time, 24h local time)
+            // e.g. 1.14.2 -> 1.14.2.20261215.1657 (build date/time, 24h local time; split so each
+            // component fits Int for the updater's version parser)
             versionName = "$psydokuBaseVersionName.$psydokuBuildTimestamp"
         }
     }
