@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psydoku Privacy Policy</title>
+<link rel="icon" href="icon.png">
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #121212; color: #ececec; line-height: 1.6; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 2rem; } h2 { margin-top: 2em; }
+  a { color: #8ab4f8; } code { background: #2a2a2a; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  nav a { color: #aaa; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">&larr; Psydoku home</a></nav>
+<h1>Privacy Policy — Psydoku</h1>
+<p><strong>Last updated:</strong> December 15, 2026</p>
+<p>Psydoku is a free, open-source manga reader app for Android, maintained by sl1pstream. This policy explains what information the app handles, where it goes, and what choices you have.</p>
+<h2>In short</h2>
+<ul>
+<li>Psydoku has no account system. There is nothing to sign up for with us,</li>
+<p>and we do not operate servers that store your library or reading data.</p>
+<li>Your library, reading progress, and settings are stored on your own</li>
+<p>device.</p>
+<li>Data only leaves your device when you use a feature that sends it</li>
+<p>somewhere by design — for example synchronizing to <strong>your own</strong> cloud storage, signing in to a tracker, enabling Discord Rich Presence, or fetching manga from a source you installed — or when you explicitly create a backup.</p>
+<li>We do not sell personal data, and the app contains no advertising.</li>
+</ul>
+<h2>Information stored on your device</h2>
+<p>The app stores the following locally, in the app&#x27;s private storage on your device:</p>
+<ul>
+<li>Your library: followed manga, categories, reading progress, history,</li>
+<p>bookmarks, and downloads.</p>
+<li>Tracker links and sign-in tokens for services you connect (such as</li>
+<p>MyAnimeList, AniList, Kitsu, MangaUpdates, Bangumi, Shikimori, and others). Tokens are used only to talk to those services on your behalf.</p>
+<li>Cloud sync credentials and tokens for the sync service <strong>you</strong> choose:</li>
+<li><strong>Google Drive:</strong> OAuth access and refresh tokens, created when you</li>
+<p>sign in with Google. These stay on your device.</p>
+<li><strong>WebDAV / Syncyomi:</strong> the server address and credentials you enter.</li>
+<p>These stay on your device and are only sent to the server you configured.</p>
+<li>App settings and preferences, including an anonymous identifier used</li>
+<p>to distinguish sync data from your different devices.</p>
+</ul>
+<p>None of this is transmitted to the Psydoku developer, and none of it is stored on servers operated by the developer.</p>
+<h2>Network activity and third parties</h2>
+<p>By design, the app contacts the following third parties <strong>directly from your device</strong>, only when you use the related features:</p>
+<ul>
+<li><strong>Manga sources and extensions</strong> you install and browse. Requests for</li>
+<p>covers, chapters, and pages go directly to those source websites. Those websites can see your IP address and the content you request, under their own privacy policies. The Psydoku developer does not receive your reading history.</p>
+<li><strong>Trackers</strong> you link, to read and update your progress.</li>
+<li><strong>Cloud sync services you configure</strong> (Google Drive, WebDAV, or</li>
+<p>Syncyomi):</p>
+<li>Google Drive sync uploads a backup of your library and progress</li>
+<p>data (the same data contained in a local backup) to the private app-data area of <strong>your own</strong> Google Drive account, using the <code>drive.appdata</code> and <code>drive.file</code> scopes. It is not shared with the developer or anyone else.</p>
+<li>WebDAV and Syncyomi sync send the same backup data to the server</li>
+<p><strong>you</strong> specify.</p>
+<li><strong>Discord</strong>, if you enable Discord Rich Presence: the title of the</li>
+<p>manga you are currently reading is sent to Discord as your status. It is off unless you turn it on.</p>
+<li><strong>GitHub</strong>, to check for app updates. The check asks GitHub for the</li>
+<p>latest release of the Psydoku repository; GitHub receives your IP address as part of any HTTPS request. Depending on your build, you may be able to disable update checks in settings.</p>
+</ul>
+<p>We do not control those third parties&#x27; handling of data and encourage you to review their policies.</p>
+<h2>Analytics and crash reporting</h2>
+<p>Builds distributed from this repository are compiled <strong>without</strong> telemetry libraries: Firebase Analytics and Crashlytics are excluded, and no usage analytics or crash reports are sent to the developer. If a future build were compiled with telemetry included, it would remain controlled by the in-app privacy switches (Settings → Security → Privacy) and would be disabled by default; this policy would be updated first.</p>
+<h2>Backups</h2>
+<p>Creating a backup is always a manual action. The backup file is written to the location you choose on your device (or to your configured sync service when you sync). Backups contain your library and progress data and should be treated like any other personal file.</p>
+<h2>Data retention and deletion</h2>
+<ul>
+<li>On-device data is deleted when you delete it in the app or uninstall</li>
+<p>the app (subject to Android&#x27;s handling of external storage locations you have chosen, such as download folders).</p>
+<li>Synced data in your Google Drive app-data folder can be deleted using</li>
+<p>the &quot;purge&quot; option in the app&#x27;s sync settings, or by removing the app&#x27;s access in your Google Account permissions.</p>
+<li>Disconnecting a tracker or sync service in the app removes the stored</li>
+<p>tokens from your device. You can also revoke access from the service&#x27;s own settings.</p>
+</ul>
+<h2>Children</h2>
+<p>Psydoku is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the updated version will be published in this repository with a new &quot;Last updated&quot; date. Material changes will be announced in the Discord server linked below.</p>
+<h2>Contact</h2>
+<p>Questions about this policy or about Psydoku&#x27;s handling of data:</p>
+<ul>
+<li>Discord: https://discord.gg/B4kKZNHCcz</li>
+<li>GitHub: https://github.com/sl1pstream/psydoku</li>
+</ul>
+</main>
+</body>
+</html>
