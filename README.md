@@ -9,7 +9,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat)](/LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-a4c639?style=flat&logo=android&logoColor=FFFFFF)](#)
 <br/>
-[![Add to Obtainium](https://img.shields.io/badge/Add_to_Obtainium-9055FF?style=flat)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.psydoku%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsl1pstream%2Fpsydoku%22%2C%22author%22%3A%22sl1pstream%22%2C%22name%22%3A%22Psydoku%22%7D)
+[![Add to Obtainium](https://img.shields.io/badge/Add_to_Obtainium-9055FF?style=flat&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22app.psydoku%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fsl1pstream%2Fpsydoku%22%2C%22author%22%3A%22sl1pstream%22%2C%22name%22%3A%22Psydoku%22%7D)
 
 *Requires Android 8.0 or higher.*
 
