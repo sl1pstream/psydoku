@@ -9,8 +9,8 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat)](/LICENSE)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-a4c639?style=flat&logo=android&logoColor=FFFFFF)](#)
 <br/>
-[![Add to Obtainium](https://img.shields.io/badge/Add_to_Obtainium-9055FF?style=flat&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sl1pstream/psydoku)
-<a href="https://rookieenough.github.io/Orion-Data/app/?id=psydoku"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png" width="140" alt="Get it on Orion Store"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sl1pstream/psydoku"><img src="./.github/readme-images/obtainium-badge.png" width="140" height="40" alt="Add to Obtainium"></a>
+<a href="https://rookieenough.github.io/Orion-Data/app/?id=psydoku"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png" width="140" height="40" alt="Get it on Orion Store"></a>
 
 *Requires Android 8.0 or higher.*
 
