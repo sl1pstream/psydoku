@@ -10,6 +10,7 @@
 [![Android](https://img.shields.io/badge/Android-8.0%2B-a4c639?style=flat&logo=android&logoColor=FFFFFF)](#)
 <br/>
 [![Add to Obtainium](https://img.shields.io/badge/Add_to_Obtainium-9055FF?style=flat&logo=obtainium&logoColor=white)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/sl1pstream/psydoku)
+<a href="https://rookieenough.github.io/Orion-Data/app/?id=psydoku"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/main/assets/orion-badge.png" width="140" alt="Get it on Orion Store"></a>
 
 *Requires Android 8.0 or higher.*
 
@@ -19,7 +20,7 @@ A free and open source manga reader, based on [Komikku](https://github.com/komik
 
 ## Download
 
-Signed test builds are built from this repository's `main` branch (`./gradlew assemblePsydokuReleaseTest`, then signed — see *Building* below). This repository is private, so there is no public download page yet.
+Signed test builds are built from this repository's `main` branch (`./gradlew assemblePsydokuReleaseTest`, then signed — see *Building* below). Signed APKs are published on the [Releases page](https://github.com/sl1pstream/psydoku/releases).
 
 ## Features
 
@@ -128,7 +129,7 @@ Additional features for some extensions, features include custom description, op
 
 ## Issues, Feature Requests and Contributing
 
-This repository is private. For questions, bug reports and feature requests, please use the [Discord server](https://discord.gg/B4kKZNHCcz). Pull requests are welcome within this repository; for major changes, please open an issue first to discuss what you would like to change. Upstream issues are tracked in the [Komikku](https://github.com/komikku-app/komikku/issues) and [Mihon](https://github.com/mihonapp/mihon/issues) repositories.
+For questions, bug reports and feature requests, please use the [Discord server](https://discord.gg/B4kKZNHCcz). Pull requests are welcome within this repository; for major changes, please open an issue first to discuss what you would like to change. Upstream issues are tracked in the [Komikku](https://github.com/komikku-app/komikku/issues) and [Mihon](https://github.com/mihonapp/mihon/issues) repositories.
 
 <details><summary>Contributing</summary>
 
