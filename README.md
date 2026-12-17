@@ -33,7 +33,8 @@ Signed test builds are built from this repository's `main` branch (`./gradlew as
 - Custom covers stored in the storage location's `covers` folder next to `downloads`, surviving reinstalls and backups.
 - Silent extension uninstall via Shizuku (ported from Kahon), with a "Shizuku is not running" toast instead of the system dialog.
 - Global-search resilience fixes: a 30 s per-source deadline, a 100-result-per-source cap, and no database writes for cancelled searches.
-- Reading Recap: monthly/yearly recap stories on the Statistics page (auto-advancing pages you can save as images), a 12-month chart and activity heatmap, backed by append-only per-session reading events.
+- Reading Recap: monthly/yearly recap stories on the Statistics page (auto-advancing pages you can save as images, swipe down to close), a 12-month chart and activity heatmap, backed by append-only per-session reading events.
+- Floating navigation bar (on by default, ported from Neiro): a pill tab bar that floats over the bottom edge with the selected tab's label shown only when it fits, plus an optional frosted-glass style with an adjustable blur level (Settings > Appearance).
 
 ### Komikku's unique features:
 - `Suggestions` automatically showing source-website's recommendations / suggestions / related to current entry for all sources.
