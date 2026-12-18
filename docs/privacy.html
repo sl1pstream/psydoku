@@ -3,88 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Psydoku Privacy Policy</title>
+<title>Privacy Policy</title>
 <link rel="icon" href="icon.png">
 <style>
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #ffefdf; color: #26221e; line-height: 1.6; }
   main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: 2rem; } h2 { margin-top: 2em; }
-  a { color: #7a4a12; } code { background: #f3ddc4; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+  h2 { margin-top: 2em; margin-bottom: 0.5em; }
+  p { margin: 0.75em 0; }
+  ul { margin: 0.75em 0; padding-left: 1.4em; }
+  li { margin: 0.5em 0; }
+  li ul { margin-top: 0.5em; }
+  a { color: #7a4a12; }
+  code { background: #f3ddc4; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
   nav a { color: #5c554b; text-decoration: none; }
+  .updated { color: #5c554b; margin-top: 0; }
 </style>
 </head>
 <body>
 <main>
 <nav><a href="index.html">&larr; Psydoku home</a></nav>
-<h1>Privacy Policy — Psydoku</h1>
-<p><strong>Last updated:</strong> December 15, 2026</p>
-<p>Psydoku is a free, open-source manga reader app for Android, maintained by sl1pstream. This policy explains what information the app handles, where it goes, and what choices you have.</p>
-<h2>In short</h2>
+<h1>Privacy Policy</h1>
+<p class="updated"><strong>Last updated:</strong> December 15, 2026</p>
+
+<p>Psydoku is a free, open-source manga reader for Android, maintained by sl1pstream. This page explains what the app handles, where that data goes, and what you can do about it.</p>
+
+<h2>The short version</h2>
 <ul>
-<li>Psydoku has no account system. There is nothing to sign up for with us,</li>
-<p>and we do not operate servers that store your library or reading data.</p>
-<li>Your library, reading progress, and settings are stored on your own</li>
-<p>device.</p>
-<li>Data only leaves your device when you use a feature that sends it</li>
-<p>somewhere by design — for example synchronizing to <strong>your own</strong> cloud storage, signing in to a tracker, enabling Discord Rich Presence, or fetching manga from a source you installed — or when you explicitly create a backup.</p>
-<li>We do not sell personal data, and the app contains no advertising.</li>
+  <li>Psydoku doesn't have an account system. You don't sign up for anything with us, and we don't run servers that store your library or reading data.</li>
+  <li>Your library, reading progress, and settings stay on your device.</li>
+  <li>Data only leaves your device when you use a feature that needs to send it somewhere (for example, syncing to your own cloud storage, signing in to a tracker, turning on Discord Rich Presence, or loading manga from a source you installed), or when you make a backup yourself.</li>
+  <li>We don't sell personal data, and there are no ads in the app.</li>
 </ul>
+
 <h2>Information stored on your device</h2>
-<p>The app stores the following locally, in the app&#x27;s private storage on your device:</p>
+<p>The app keeps the following in its private storage on your device:</p>
 <ul>
-<li>Your library: followed manga, categories, reading progress, history,</li>
-<p>bookmarks, and downloads.</p>
-<li>Tracker links and sign-in tokens for services you connect (such as</li>
-<p>MyAnimeList, AniList, Kitsu, MangaUpdates, Bangumi, Shikimori, and others). Tokens are used only to talk to those services on your behalf.</p>
-<li>Cloud sync credentials and tokens for the sync service <strong>you</strong> choose:</li>
-<li><strong>Google Drive:</strong> OAuth access and refresh tokens, created when you</li>
-<p>sign in with Google. These stay on your device.</p>
-<li><strong>WebDAV / Syncyomi:</strong> the server address and credentials you enter.</li>
-<p>These stay on your device and are only sent to the server you configured.</p>
-<li>App settings and preferences, including an anonymous identifier used</li>
-<p>to distinguish sync data from your different devices.</p>
+  <li>Your library: followed manga, categories, reading progress, history, bookmarks, and downloads.</li>
+  <li>Tracker links and sign-in tokens for services you connect (such as MyAnimeList, AniList, Kitsu, MangaUpdates, Bangumi, Shikimori, and others). These tokens are only used to talk to those services for you.</li>
+  <li>Cloud sync credentials and tokens for the sync service you choose:
+    <ul>
+      <li><strong>Google Drive:</strong> OAuth access and refresh tokens, created when you sign in with Google. They stay on your device.</li>
+      <li><strong>WebDAV / Syncyomi:</strong> the server address and credentials you enter. They stay on your device and are only sent to the server you set up.</li>
+    </ul>
+  </li>
+  <li>App settings and preferences, including an anonymous identifier used to tell apart sync data from your different devices.</li>
 </ul>
-<p>None of this is transmitted to the Psydoku developer, and none of it is stored on servers operated by the developer.</p>
+<p>None of this is sent to the Psydoku developer, and none of it is stored on servers run by the developer.</p>
+
 <h2>Network activity and third parties</h2>
-<p>By design, the app contacts the following third parties <strong>directly from your device</strong>, only when you use the related features:</p>
+<p>When you use certain features, the app connects directly from your device to these third parties:</p>
 <ul>
-<li><strong>Manga sources and extensions</strong> you install and browse. Requests for</li>
-<p>covers, chapters, and pages go directly to those source websites. Those websites can see your IP address and the content you request, under their own privacy policies. The Psydoku developer does not receive your reading history.</p>
-<li><strong>Trackers</strong> you link, to read and update your progress.</li>
-<li><strong>Cloud sync services you configure</strong> (Google Drive, WebDAV, or</li>
-<p>Syncyomi):</p>
-<li>Google Drive sync uploads a backup of your library and progress</li>
-<p>data (the same data contained in a local backup) to the private app-data area of <strong>your own</strong> Google Drive account, using the <code>drive.appdata</code> and <code>drive.file</code> scopes. It is not shared with the developer or anyone else.</p>
-<li>WebDAV and Syncyomi sync send the same backup data to the server</li>
-<p><strong>you</strong> specify.</p>
-<li><strong>Discord</strong>, if you enable Discord Rich Presence: the title of the</li>
-<p>manga you are currently reading is sent to Discord as your status. It is off unless you turn it on.</p>
-<li><strong>GitHub</strong>, to check for app updates. The check asks GitHub for the</li>
-<p>latest release of the Psydoku repository; GitHub receives your IP address as part of any HTTPS request. Depending on your build, you may be able to disable update checks in settings.</p>
+  <li><strong>Manga sources and extensions</strong> you install and browse. Requests for covers, chapters, and pages go directly to those source websites. Those sites can see your IP address and what you request, under their own privacy policies. The Psydoku developer does not receive your reading history.</li>
+  <li><strong>Trackers</strong> you link, so the app can read and update your progress.</li>
+  <li><strong>Cloud sync services you set up</strong> (Google Drive, WebDAV, or Syncyomi):
+    <ul>
+      <li>Google Drive sync uploads a backup of your library and progress data (the same data in a local backup) to the private app-data area of your own Google Drive account, using the <code>drive.appdata</code> and <code>drive.file</code> scopes. It isn't shared with the developer or anyone else.</li>
+      <li>WebDAV and Syncyomi sync send the same backup data to the server you specify.</li>
+    </ul>
+  </li>
+  <li><strong>Discord</strong>, if you turn on Discord Rich Presence. The title of the manga you're reading is sent to Discord as your status. This is off unless you enable it.</li>
+  <li><strong>GitHub</strong>, to check for app updates. The check asks GitHub for the latest Psydoku release; GitHub receives your IP address as part of any normal HTTPS request. Depending on your build, you may be able to turn update checks off in settings.</li>
 </ul>
-<p>We do not control those third parties&#x27; handling of data and encourage you to review their policies.</p>
+<p>We don't control how those third parties handle data, so it's worth checking their policies too.</p>
+
 <h2>Analytics and crash reporting</h2>
-<p>Builds distributed from this repository are compiled <strong>without</strong> telemetry libraries: Firebase Analytics and Crashlytics are excluded, and no usage analytics or crash reports are sent to the developer. If a future build were compiled with telemetry included, it would remain controlled by the in-app privacy switches (Settings → Security → Privacy) and would be disabled by default; this policy would be updated first.</p>
+<p>Builds distributed from this repository are compiled without telemetry libraries. Firebase Analytics and Crashlytics are excluded, and no usage analytics or crash reports are sent to the developer. If a future build ever includes telemetry, it would still be controlled by the in-app privacy switches (Settings &rarr; Security &rarr; Privacy), would be off by default, and this policy would be updated first.</p>
+
 <h2>Backups</h2>
-<p>Creating a backup is always a manual action. The backup file is written to the location you choose on your device (or to your configured sync service when you sync). Backups contain your library and progress data and should be treated like any other personal file.</p>
+<p>Backups are only created when you ask for one. The backup file is saved to the location you pick on your device (or to your configured sync service when you sync). Backups contain your library and progress data, so treat them like any other personal file.</p>
+
 <h2>Data retention and deletion</h2>
 <ul>
-<li>On-device data is deleted when you delete it in the app or uninstall</li>
-<p>the app (subject to Android&#x27;s handling of external storage locations you have chosen, such as download folders).</p>
-<li>Synced data in your Google Drive app-data folder can be deleted using</li>
-<p>the &quot;purge&quot; option in the app&#x27;s sync settings, or by removing the app&#x27;s access in your Google Account permissions.</p>
-<li>Disconnecting a tracker or sync service in the app removes the stored</li>
-<p>tokens from your device. You can also revoke access from the service&#x27;s own settings.</p>
+  <li>On-device data is removed when you delete it in the app or uninstall the app (Android may still keep files you saved to external locations you chose, such as download folders).</li>
+  <li>Synced data in your Google Drive app-data folder can be deleted with the "purge" option in the app's sync settings, or by removing the app's access in your Google Account permissions.</li>
+  <li>Disconnecting a tracker or sync service in the app removes the stored tokens from your device. You can also revoke access from that service's own settings.</li>
 </ul>
+
 <h2>Children</h2>
-<p>Psydoku is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<p>Psydoku is not aimed at children under 13, and we don't knowingly collect personal information from them.</p>
+
 <h2>Changes to this policy</h2>
-<p>If this policy changes, the updated version will be published in this repository with a new &quot;Last updated&quot; date. Material changes will be announced in the Discord server linked below.</p>
+<p>If this policy changes, the updated version will be posted here with a new "Last updated" date. If the change is important, it will also be announced in the Discord server linked below.</p>
+
 <h2>Contact</h2>
-<p>Questions about this policy or about Psydoku&#x27;s handling of data:</p>
+<p>If you have questions about this policy or how Psydoku handles data:</p>
 <ul>
-<li>Discord: https://discord.gg/B4kKZNHCcz</li>
-<li>GitHub: https://github.com/sl1pstream/psydoku</li>
+  <li>Discord: <a href="https://discord.gg/B4kKZNHCcz">https://discord.gg/B4kKZNHCcz</a></li>
+  <li>GitHub: <a href="https://github.com/sl1pstream/psydoku">https://github.com/sl1pstream/psydoku</a></li>
 </ul>
 </main>
 </body>

@@ -26,3 +26,6 @@
 # README.md is downstream-branded; bridging merges always keep this version.
 # Requires (once per clone): git config merge.ours.driver true
 README.md merge=ours
+
+# Psydoku Google Drive OAuth client config; keep local/psydoku version on bridge merges.
+app/src/main/assets/client_secrets.json merge=ours
