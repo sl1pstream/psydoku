@@ -243,7 +243,8 @@ class AboutScreen : Screen() {
                 item {
                     TextPreferenceWidget(
                         title = stringResource(MR.strings.privacy_policy),
-                        onPreferenceClick = { uriHandler.openUri("https://komikku-app.github.io/privacy/") },
+                        // Psydoku: keep this pointing at Psydoku's privacy page on bridge merges.
+                        onPreferenceClick = { uriHandler.openUri("https://sl1pstream.github.io/psydoku/privacy.html") },
                     )
                 }
 
