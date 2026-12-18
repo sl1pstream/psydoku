@@ -82,18 +82,43 @@
   nav a:hover { background: #1a1a1a; }
   footer { margin-top: 36px; font-size: 0.85rem; color: #8a8a8a; }
   @media (max-width: 900px) {
-    .screenshots { max-width: 560px; gap: 16px; }
-    .shot { width: calc(50% - 8px); min-width: 0; }
-    .shot-group { width: 100%; max-width: 420px; }
+    .screenshots {
+      max-width: 100%;
+      gap: 16px;
+      margin-top: 28px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      justify-content: flex-start;
+      padding: 4px 20px 12px;
+      scrollbar-width: none;
+    }
+    .screenshots::-webkit-scrollbar { display: none; }
+    .shot {
+      flex: 0 0 42%;
+      width: auto;
+      min-width: 0;
+      scroll-snap-align: center;
+    }
+    .shot-group {
+      flex: 0 0 82%;
+      width: auto;
+      min-width: 0;
+      max-width: none;
+      scroll-snap-align: center;
+    }
+    .shot-pair { gap: 10px; }
   }
   @media (max-width: 480px) {
     main { padding: 36px 16px 32px; }
     img.icon { width: 112px; height: 112px; }
     h1 { font-size: 2.2rem; }
-    .screenshots { max-width: 360px; gap: 14px; }
-    .shot { width: calc(50% - 7px); }
-    .shot-group { max-width: 360px; }
-    .shot-pair { gap: 10px; }
+    .screenshots { gap: 14px; margin-top: 24px; padding: 4px 16px 10px; }
+    .shot { flex-basis: 62%; }
+    .shot-group { flex-basis: 92%; }
+    .shot-pair { gap: 8px; }
     .shot img, .shot-pair img { border-radius: 14px; }
     .shot figcaption, .shot-group figcaption { font-size: 0.88rem; }
     nav a { flex: 1 1 100%; max-width: 300px; }
