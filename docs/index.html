@@ -82,6 +82,7 @@
   nav a:hover { background: #1a1a1a; }
   footer { margin-top: 36px; font-size: 0.85rem; color: #8a8a8a; }
   .dots { display: none; }
+  .swipe-hint { display: none; }
   @media (max-width: 900px) {
     .screenshots {
       width: 100vw;
@@ -117,7 +118,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: 0 0 28px;
+      margin: 0 0 8px;
     }
     .dot {
       width: 8px;
@@ -129,6 +130,13 @@
       cursor: pointer;
     }
     .dot.active { background: #f1f1f1; }
+    .swipe-hint {
+      display: block;
+      margin: 0 0 28px;
+      font-size: 0.8rem;
+      color: #8a8a8a;
+      letter-spacing: 0.01em;
+    }
   }
   @media (max-width: 480px) {
     main { padding: 36px 16px 32px; }
@@ -188,6 +196,7 @@
     <button class="dot" aria-label="Show screenshot 3"></button>
     <button class="dot" aria-label="Show screenshot 4"></button>
   </div>
+  <p class="swipe-hint">Swipe for more</p>
   <footer>
     <p>Requires Android 8.0 or higher. Licensed under the Apache License 2.0.</p>
   </footer>
