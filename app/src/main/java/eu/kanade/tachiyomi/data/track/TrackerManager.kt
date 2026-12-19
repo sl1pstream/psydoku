@@ -35,6 +35,9 @@ class TrackerManager {
         // SY <--
     }
 
+    // KMK -->
+    val local = eu.kanade.tachiyomi.data.track.local.LocalManga(100L)
+    // KMK <--
     val mdList = MdList(MDLIST)
 
     val myAnimeList = MyAnimeList(1L)
@@ -53,18 +56,26 @@ class TrackerManager {
 
     val trackers = listOf(mdList, myAnimeList, aniList, kitsu, shikimori, bangumi, komga, mangaUpdates, kavita, suwayomi) +
         // KMK -->
-        listOf(mangaBaka, comick)
+        listOf(mangaBaka, comick, local)
     // KMK <--
 
+    // KMK -->
     fun loggedInTrackers() = trackers.filter { it.isLoggedIn }
+    // KMK <--
 
+    // KMK -->
     fun loggedInTrackersFlow() = combine(trackers.map { it.isLoggedInFlow }) {
         it.mapIndexedNotNull { index, isLoggedIn ->
             if (isLoggedIn) trackers[index] else null
         }
     }
+    // KMK <--
 
+    // KMK -->
     fun get(id: Long) = trackers.find { it.id == id }
+
+    fun getAllIncludingLocal(ids: Set<Long>) = trackers.filter { it.id in ids }
+    // KMK <--
 
     fun getAll(ids: Set<Long>) = trackers.filter { it.id in ids }
 
