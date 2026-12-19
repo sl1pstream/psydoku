@@ -73,6 +73,13 @@ class PreferenceBackupCreator(
         }
 
     // KMK -->
+    private fun isSyncAllowedAppState(key: String): Boolean {
+        return key in syncAllowedAppStateKeys
+    }
+
+    private val syncAllowedAppStateKeys = setOf(
+        Preference.appStateKey("trusted_extensions"),
+    )
     private fun BackupPreference.withComickTrackerIdAliases(): List<BackupPreference> {
         val comickPreferencePrefixes = listOf(
             "pref_mangasync_username_",
@@ -84,13 +91,5 @@ class PreferenceBackupCreator(
         if (key != "${prefix}12") return listOf(this)
         return listOf(this, copy(key = "${prefix}63"))
     }
-
-    private fun isSyncAllowedAppState(key: String): Boolean {
-        return key in syncAllowedAppStateKeys
-    }
-
-    private val syncAllowedAppStateKeys = setOf(
-        Preference.appStateKey("trusted_extensions"),
-    )
     // KMK <--
 }

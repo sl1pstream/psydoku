@@ -877,10 +877,10 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     private suspend fun updateChapterProgressOnComplete(readerChapter: ReaderChapter) {
-        val wasRead = readerChapter.chapter.read
         // KMK -->
         finishedChapterInSession = true
         // KMK <--
+        val wasRead = readerChapter.chapter.read
         readerChapter.chapter.read = true
         if (!wasRead) {
             achievementHandler.onChapterRead()

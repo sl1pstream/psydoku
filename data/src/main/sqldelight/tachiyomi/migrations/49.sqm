@@ -1,31 +1,16 @@
--- KMK --> Migrate Houri's Comick tracker rows (63) to Komikku's tracker ID (12).
--- Preserve Houri's personal fields and retain the highest saved progress.
-UPDATE manga_sync
-SET
-    remote_id = (SELECT old.remote_id FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    library_id = (SELECT old.library_id FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    title = (SELECT old.title FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    last_chapter_read = max(manga_sync.last_chapter_read, (SELECT old.last_chapter_read FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63)),
-    total_chapters = (SELECT old.total_chapters FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    status = CASE (SELECT old.status FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63)
-        WHEN 4 THEN 5
-        WHEN 5 THEN 4
-        ELSE (SELECT old.status FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63)
-    END,
-    score = (SELECT old.score FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    remote_url = (SELECT old.remote_url FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    start_date = (SELECT old.start_date FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    finish_date = (SELECT old.finish_date FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
-    private = (SELECT old.private FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63)
-WHERE sync_id = 12
-  AND EXISTS (SELECT 1 FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63);
+-- Entries inserted straight into the library (a restored backup, a merged entry) got no library state time, since
+-- migration 48 stopped later updates from stamping one, so sync never sent them. Give them the time they were
+-- added to the library (date_added, in milliseconds), and stamp future inserts the same way.
+UPDATE mangas
+SET favorite_modified_at = date_added / 1000
+WHERE favorite = 1 AND favorite_modified_at IS NULL;
 
-DELETE FROM manga_sync
-WHERE sync_id = 63
-  AND manga_id IN (SELECT manga_id FROM manga_sync WHERE sync_id = 12);
-
-UPDATE manga_sync
-SET sync_id = 12,
-    status = CASE status WHEN 4 THEN 5 WHEN 5 THEN 4 ELSE status END
-WHERE sync_id = 63;
--- KMK <--
+DROP TRIGGER IF EXISTS insert_favorite_modified_at_mangas;
+CREATE TRIGGER insert_favorite_modified_at_mangas
+AFTER INSERT ON mangas
+WHEN new.favorite = 1 AND new.favorite_modified_at IS NULL
+BEGIN
+  UPDATE mangas
+  SET favorite_modified_at = new.date_added / 1000
+  WHERE _id = new._id;
+END;

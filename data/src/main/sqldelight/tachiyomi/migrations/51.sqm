@@ -1,8 +1,12 @@
 -- KMK -->
--- Durations were stored under a `seconds` column name but the reader (and legacy
--- history.time_read) records milliseconds, inflating recap hours 1000x. Rename the
--- column to match its unit, and snapshot chapter_number so recap counting can
--- collapse re-reads and duplicate source rows of the same chapter into one.
-ALTER TABLE history_event RENAME COLUMN seconds TO milliseconds;
-ALTER TABLE history_event ADD COLUMN chapter_number REAL NOT NULL DEFAULT 0;
+-- Repair events recorded before chapter_number existed (backfill on older builds
+-- and early reader events), whose distinct counting fell back to per-row identity
+-- and double-counted duplicate chapters. Refill from the chapters table; rows whose
+-- chapter no longer exists keep 0 and fall back to per-row identity.
+UPDATE history_event
+SET chapter_number = (
+    SELECT chapter_number FROM chapters WHERE chapters._id = history_event.chapter_id
+)
+WHERE chapter_number = 0
+  AND EXISTS (SELECT 1 FROM chapters WHERE chapters._id = history_event.chapter_id);
 -- KMK <--
