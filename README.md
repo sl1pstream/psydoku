@@ -15,9 +15,9 @@ single installable APK, so they can be tested together before any of them is mer
 
 | Item | Value |
 | --- | --- |
-| Latest merge | `e8d490a234` — *Merge branch 'feat/reading-recap' into integration/search-trackers* (recap pages settle before the save button appears, capture hardened, slides last longer). Previous: `076ffe8633` — all three fork trackers registered together |
+| Latest merge | `7f220e8f75` — *Merge branch 'feat/reading-recap' into integration/search-trackers* (unique timestamped save names avoid `RecoverableSecurityException` on MediaStore rows owned by another install). Previous: `e8d490a234` — pages settle before the save button appears; `076ffe8633` — all three fork trackers registered together |
 | Local additions | None on this branch beyond the README: every fork change lives on a feature/fix branch; no integration-only code commits are kept |
-| Branch state | Clean rebuild from `master` (`dd2325e629`) with all 16 local `feat/*` and `fix/*` branches rebased and merged; that state was pushed at `440a2acad3`. The `feat/reading-recap` follow-up (`0bd578a864`) is merged locally on top and not yet pushed. Pre-rebuild state saved as `backup/pre-clean-integration-dd2325e629` |
+| Branch state | Clean rebuild from `master` (`dd2325e629`) with all 16 local `feat/*` and `fix/*` branches rebased and merged; that state was pushed at `440a2acad3`. Two `feat/reading-recap` follow-ups (`0bd578a864`, `bf1989a1ab`) are merged locally on top and not yet pushed. Pre-rebuild state saved as `backup/pre-clean-integration-dd2325e629` |
 | Base | `master` at `dd2325e629`, level with upstream `komikku-app/komikku`: three new upstream commits — `#2110` (insert trigger + `49.sqm` backfill for `favorite_modified_at`), `#2111` (keep `date_added` when a restore merges an entry) and `#2112` (find the Drive sync file by name alone) |
 | Branches | All local `feat/*` and `fix/*` branches are merged (16 total); `backup/*` and remote-only branches excluded |
 | Search | Upstream global-search fixes are in `master`; the fork's `fix/global-search-resilience` adds a 30 s per-source deadline that starts once the request gets an IO slot, a 100-result cap, no database writes for a cancelled search, and a localized timeout message. Upstream's `catch (Throwable)` still applies |
@@ -29,7 +29,7 @@ single installable APK, so they can be tested together before any of them is mer
 | Covers | Custom covers are mirrored into the storage location's `covers` folder next to `downloads`, so they survive a reinstall or backup restore; covers already in the cache are migrated on the first start |
 | Shizuku uninstall | Silent extension uninstalls when Shizuku is the selected installer; shows a "Shizuku is not running" toast instead when the service is stopped |
 | Custom range downloads | Manga screen Download menu gains a "Custom range" action (port from Yokai/TachiyomiJ2K) |
-| Recap | Monthly/yearly reading Recap stories plus a Statistics shelf, 12-month bar chart and activity heatmap, backed by append-only per-session reading events (migration `50.sqm` + `51.sqm`). Pages fade the download button in only once fully loaded; capture is retried/logged and slides last longer |
+| Recap | Monthly/yearly reading Recap stories plus a Statistics shelf, 12-month bar chart and activity heatmap, backed by append-only per-session reading events (migration `50.sqm` + `51.sqm`). Pages fade the download button in only once fully loaded; capture is retried/logged, slides last longer, and saves use unique names to avoid MediaStore permission errors |
 | Migrations | `49.sqm` = upstream `favorite_modified_at` insert trigger/backfill; `50.sqm` + `51.sqm` = Recap `history_event`; `52.sqm` = Comick/Houri tracker ID migration (moved from `feat/comick-tracker`'s `50.sqm` because Recap occupied 50/51) |
 | Build | `releaseTest` APKs to be built and signed from this branch after this rebuild |
 
