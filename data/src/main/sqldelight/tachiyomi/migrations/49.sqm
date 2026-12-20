@@ -15,3 +15,4 @@ BEGIN
   SET favorite_modified_at = new.date_added / 1000
   WHERE _id = new._id;
 END;
+-- KMK <--
