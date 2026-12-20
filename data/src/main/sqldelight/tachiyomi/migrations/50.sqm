@@ -47,6 +47,19 @@ SET
     private = (SELECT old.private FROM manga_sync old WHERE old.manga_id = current.manga_id AND old.sync_id = 63)
 WHERE current.sync_id = 12
   AND EXISTS (SELECT 1 FROM manga_sync old WHERE old.manga_id = current.manga_id AND old.sync_id = 63);
+    score = (SELECT old.score FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
+    remote_url = (SELECT old.remote_url FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
+    start_date = (SELECT old.start_date FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
+    finish_date = (SELECT old.finish_date FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63),
+    private = (SELECT old.private FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63)
+WHERE sync_id = 12
+  AND EXISTS (SELECT 1 FROM manga_sync old WHERE old.manga_id = manga_sync.manga_id AND old.sync_id = 63);
+
+-- KMK -->
+-- Migrate Houri-only rows (no matching ID-12 row) and drop the duplicate 63 rows.
+DELETE FROM manga_sync
+WHERE sync_id = 63
+  AND manga_id IN (SELECT manga_id FROM manga_sync WHERE sync_id = 12);
 
 
 UPDATE manga_sync
