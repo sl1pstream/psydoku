@@ -29,3 +29,6 @@ README.md merge=ours
 
 # Psydoku Google Drive OAuth client config; keep local/psydoku version on bridge merges.
 app/src/main/assets/client_secrets.json merge=ours
+
+# Psydoku app icon; keep the branded icon on bridge merges.
+.github/readme-images/app-icon.png merge=ours
