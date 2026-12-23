@@ -170,6 +170,8 @@ git merge source/integration/search-trackers
 ./gradlew assemblePsydokuReleaseTest
 ```
 
+`releaseTest` builds include the in-app updater (Settings → About → Check for updates),
+which checks the GitHub releases of [sl1pstream/psydoku](https://github.com/sl1pstream/psydoku).
 APKs land in `app/build/outputs/apk/psydoku/releaseTest/`. Sign the `*-unsigned.apk`
 outputs with `apksigner` (debug keystore for test builds), or use
 `scripts/sign-release-test-apks.sh`, which produces installable

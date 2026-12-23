@@ -85,6 +85,10 @@ android {
             isMinifyEnabled = false
             isShrinkResources = false
 
+            // Psydoku: releaseTest builds always include the in-app updater, which checks
+            // sl1pstream/psydoku releases. Keep this block on bridge merges.
+            buildConfigField("boolean", "UPDATER_ENABLED", "true")
+
             matchingFallbacks.addAll(commonMatchingFallbacks)
         }
         create("foss") {
