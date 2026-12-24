@@ -42,14 +42,8 @@ class TrackerManager {
     val comick = eu.kanade.tachiyomi.data.track.comick.Comick(12L)
     // KMK <--
 
-<<<<<<< HEAD
-    // KMK -->
-    val trackers = listOf(mdList, myAnimeList, aniList, kitsu, shikimori, bangumi, komga, mangaUpdates, kavita, suwayomi, comick)
-    // KMK <--
-=======
     val trackers =
         listOf(mdList, myAnimeList, aniList, kitsu, shikimori, bangumi, komga, mangaUpdates, kavita, suwayomi, local)
->>>>>>> 66c799a2c3 (fix(local-tracker): include local tracker in tracker list)
 
     // KMK -->
     fun loggedInTrackers() = trackers.filter { it.isLoggedIn }

@@ -7,11 +7,8 @@ import eu.kanade.tachiyomi.network.GET
 import eu.kanade.tachiyomi.network.HttpException
 import eu.kanade.tachiyomi.network.awaitSuccess
 import eu.kanade.tachiyomi.network.parseAs
-<<<<<<< HEAD
-=======
 import eu.kanade.tachiyomi.source.Source
 import eu.kanade.tachiyomi.source.model.MangasPage
->>>>>>> 74c5712142 (Make the source manager surface suspend (mihonapp/mihon#3869))
 import eu.kanade.tachiyomi.source.model.SManga
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -30,12 +27,9 @@ import tachiyomi.i18n.sy.SYMR
 internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSource(
     "https://api.comick.dev/",
     manga,
-<<<<<<< HEAD
-=======
     // KMK -->
     { recommendationSource },
     // KMK <--
->>>>>>> 74c5712142 (Make the source manager surface suspend (mihonapp/mihon#3869))
 ) {
     override val name: String
         get() = "ComicK"
@@ -53,7 +47,6 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
             .build()
     }
 
-<<<<<<< HEAD
     override suspend fun getRecsById(id: String): List<SManga> {
         val hid = id.toLongOrNull()
             ?.let { runCatching { it.toHid() }.getOrNull() }
@@ -63,7 +56,6 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
         } catch (e: HttpException) {
             // The title may have been merged or removed on ComicK
             if (e.code == 404) getRecsBySearch(manga.ogTitle) else throw e
-=======
     override suspend fun requestNextPage(source: Source?, currentPage: Int): MangasPage {
         val mangasPage = coroutineScope {
             val headers = Headers.Builder().apply {
@@ -105,7 +97,6 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
                 },
                 false,
             )
->>>>>>> 74c5712142 (Make the source manager surface suspend (mihonapp/mihon#3869))
         }
     }
 

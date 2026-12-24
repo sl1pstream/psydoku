@@ -930,9 +930,6 @@ class ReaderViewModel @JvmOverloads constructor(
             chapterReadStartTime = null
 
             upsertHistory.await(HistoryUpdate(chapterId, endTime, sessionReadDuration))
-<<<<<<< HEAD
-=======
-
             // KMK -->
             // Record this session append-only for Statistics/Recap. Instant open-and-close
             // sessions that never reached the last page are skipped so they cannot inflate
@@ -954,7 +951,6 @@ class ReaderViewModel @JvmOverloads constructor(
                 )
             }
             // KMK <--
->>>>>>> 6daa790ce9 (fix(recap): capture finished state before history write)
         }
     }
 
