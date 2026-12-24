@@ -864,6 +864,11 @@ class ReaderViewModel @JvmOverloads constructor(
 
     private suspend fun updateChapterProgressOnComplete(readerChapter: ReaderChapter) {
         readerChapter.chapter.read = true
+        if (!wasRead) {
+            // KMK -->
+            achievementHandler.onChapterRead(incognito = incognitoMode)
+            // KMK <--
+        }
         // SY -->
         if (manga?.isEhBasedManga() == true) {
             viewModelScope.launchNonCancellable {
