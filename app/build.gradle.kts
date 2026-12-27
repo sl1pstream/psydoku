@@ -82,8 +82,9 @@ android {
             initWith(release)
 
             applicationIdSuffix = ".rt"
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // Psydoku: keep releaseTest minified like release; keep these overrides on bridge merges.
+            isMinifyEnabled = Config.enableCodeShrink
+            isShrinkResources = Config.enableCodeShrink
 
             // Psydoku: releaseTest builds always include the in-app updater, which checks
             // sl1pstream/psydoku releases. Keep this block on bridge merges.
