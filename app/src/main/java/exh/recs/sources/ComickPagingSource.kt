@@ -56,6 +56,9 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
         } catch (e: HttpException) {
             // The title may have been merged or removed on ComicK
             if (e.code == 404) getRecsBySearch(manga.ogTitle) else throw e
+        }
+    }
+
     override suspend fun requestNextPage(source: Source?, currentPage: Int): MangasPage {
         val mangasPage = coroutineScope {
             val headers = Headers.Builder().apply {
