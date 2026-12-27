@@ -7,13 +7,9 @@ import eu.kanade.tachiyomi.network.GET
 import eu.kanade.tachiyomi.network.HttpException
 import eu.kanade.tachiyomi.network.awaitSuccess
 import eu.kanade.tachiyomi.network.parseAs
-import eu.kanade.tachiyomi.source.Source
-import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.SManga
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.coroutines.coroutineScope
-import kotlinx.serialization.json.JsonObject
 import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import tachiyomi.domain.manga.model.Manga
@@ -56,14 +52,6 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
             // The title may have been merged or removed on ComicK
             if (e.code == 404) getRecsBySearch(manga.ogTitle) else throw e
         }
-    }
-
-    override suspend fun requestNextPage(source: Source?, currentPage: Int): MangasPage {
-        // Derive the ComicK HID from the manga url ('/comic/{hid}') and return its recommendations.
-        val hid = manga.url.substringAfter("/comic/").substringBeforeLast("/").ifBlank {
-            return MangasPage(emptyList(), false)
-        }
-        return MangasPage(getRecommendations(hid), false)
     }
 
     override suspend fun getRecsBySearch(search: String): List<SManga> {

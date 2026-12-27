@@ -54,9 +54,8 @@ class TrackerManager {
     val comick = eu.kanade.tachiyomi.data.track.comick.Comick(12L)
     // KMK <--
 
-    val trackers = listOf(mdList, myAnimeList, aniList, kitsu, shikimori, bangumi, komga, mangaUpdates, kavita, suwayomi) +
-        // KMK -->
-        listOf(mangaBaka, comick, local)
+    // KMK -->
+    val trackers = listOf(mdList, myAnimeList, aniList, kitsu, shikimori, bangumi, komga, mangaUpdates, kavita, suwayomi, mangaBaka, comick, local)
     // KMK <--
 
     // KMK -->

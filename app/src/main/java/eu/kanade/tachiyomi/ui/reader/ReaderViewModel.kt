@@ -374,7 +374,8 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     var incognitoMode: Boolean = false
-        // KMK -->
+
+    // KMK -->
     /** For Discord Rich Presence: the manga's id and whether its source is NSFW, see [isNsfw]. */
     @Volatile
     private var discordNsfw: Pair<Long, Boolean>? = null
@@ -385,8 +386,7 @@ class ReaderViewModel @JvmOverloads constructor(
      */
     fun isNsfwForDiscord(mangaId: Long): Boolean = discordNsfw?.takeIf { it.first == mangaId }?.second ?: true
     // KMK <--
-
-private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading.get()
+    private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading.get()
 
     init {
         // To save state
@@ -463,11 +463,11 @@ private val downloadAheadAmount = downloadPreferences.autoDownloadWhileReading.g
                 if (manga != null) {
                     // SY -->
                     val source = sourceManager.getOrStub(manga.source)
-                                // KMK -->
-            // Before the manga is published, so the reader never pairs it with another manga's flag
-            discordNsfw = manga.id to source.isNsfw(manga.id)
-            // KMK <--
-incognitoMode = getIncognitoState.await(manga.source)
+                    // KMK -->
+                    // Before the manga is published, so the reader never pairs it with another manga's flag
+                    discordNsfw = manga.id to source.isNsfw(manga.id)
+                    // KMK <--
+                    incognitoMode = getIncognitoState.await(manga.source)
                     val metadataSource = source.getMainSource<MetadataSource<*, *>>()
                     val metadata = if (metadataSource != null) {
                         getFlatMetadataById.await(mangaId)?.raise(metadataSource.metaClass)

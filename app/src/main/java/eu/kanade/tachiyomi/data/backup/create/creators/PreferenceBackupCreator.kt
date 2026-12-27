@@ -84,6 +84,7 @@ class PreferenceBackupCreator(
     private val syncAllowedAppStateKeys = setOf(
         Preference.appStateKey("trusted_extensions"),
     )
+
     private fun BackupPreference.withComickTrackerIdAliases(): List<BackupPreference> {
         val comickPreferencePrefixes = listOf(
             "pref_mangasync_username_",
