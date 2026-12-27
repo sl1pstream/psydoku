@@ -95,6 +95,9 @@ import tachiyomi.domain.chapter.service.getChapterSort
 import tachiyomi.domain.download.service.DownloadPreferences
 import tachiyomi.domain.history.interactor.GetNextChapters
 import tachiyomi.domain.history.interactor.UpsertHistory
+import tachiyomi.domain.history.interactor.UpsertHistoryEvent
+import tachiyomi.domain.history.model.HistoryEvent
+import tachiyomi.domain.history.model.HistoryEventKind
 import tachiyomi.domain.history.model.HistoryUpdate
 import tachiyomi.domain.library.service.LibraryPreferences
 import tachiyomi.domain.manga.interactor.GetFlatMetadataById
@@ -128,6 +131,9 @@ class ReaderViewModel @JvmOverloads constructor(
     private val getChaptersByMangaId: GetChaptersByMangaId = Injekt.get(),
     private val getNextChapters: GetNextChapters = Injekt.get(),
     private val upsertHistory: UpsertHistory = Injekt.get(),
+    // KMK -->
+    private val upsertHistoryEvent: UpsertHistoryEvent = Injekt.get(),
+    // KMK <--
     private val updateChapter: UpdateChapter = Injekt.get(),
     private val setMangaViewerFlags: SetMangaViewerFlags = Injekt.get(),
     private val getIncognitoState: GetIncognitoState = Injekt.get(),
@@ -142,6 +148,13 @@ class ReaderViewModel @JvmOverloads constructor(
     private val getMergedChaptersByMangaId: GetMergedChaptersByMangaId = Injekt.get(),
     // SY <--
 ) : ViewModel() {
+
+    // KMK -->
+    private companion object {
+        /** Cap for one recorded reading session: 24 hours. */
+        const val MAX_EVENT_SESSION_MS = 86_400_000L
+    }
+    // KMK <--
 
     private val mutableState = MutableStateFlow(State())
     val state = mutableState.asStateFlow()
@@ -254,6 +267,11 @@ class ReaderViewModel @JvmOverloads constructor(
      * The time the chapter was started reading
      */
     private var chapterReadStartTime: Long? = null
+
+    // KMK -->
+    /** Whether the reader reached this chapter's last page during the current session. */
+    private var finishedChapterInSession = false
+    // KMK <--
 
     private var chapterToDownload: Download? = null
 
@@ -865,6 +883,9 @@ class ReaderViewModel @JvmOverloads constructor(
     }
 
     private suspend fun updateChapterProgressOnComplete(readerChapter: ReaderChapter) {
+        // KMK -->
+        finishedChapterInSession = true
+        // KMK <--
         val wasRead = readerChapter.chapter.read
         readerChapter.chapter.read = true
         if (!wasRead) {
@@ -923,6 +944,9 @@ class ReaderViewModel @JvmOverloads constructor(
 
     fun restartReadTimer() {
         chapterReadStartTime = Instant.now().toEpochMilli()
+        // KMK -->
+        finishedChapterInSession = false
+        // KMK <--
     }
 
     /**
@@ -944,6 +968,7 @@ class ReaderViewModel @JvmOverloads constructor(
             chapterReadStartTime = null
 
             upsertHistory.await(HistoryUpdate(chapterId, endTime, sessionReadDuration))
+
             // KMK -->
             // Record this session append-only for Statistics/Recap. Instant open-and-close
             // sessions that never reached the last page are skipped so they cannot inflate
