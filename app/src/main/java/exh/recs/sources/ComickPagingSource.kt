@@ -12,6 +12,8 @@ import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.SManga
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.coroutines.coroutineScope
+import kotlinx.serialization.json.JsonObject
 import okhttp3.Headers
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import tachiyomi.domain.manga.model.Manga
@@ -27,9 +29,6 @@ import tachiyomi.i18n.sy.SYMR
 internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSource(
     "https://api.comick.dev/",
     manga,
-    // KMK -->
-    { recommendationSource },
-    // KMK <--
 ) {
     override val name: String
         get() = "ComicK"
@@ -60,47 +59,11 @@ internal class ComickPagingSource(manga: Manga) : TrackerRecommendationPagingSou
     }
 
     override suspend fun requestNextPage(source: Source?, currentPage: Int): MangasPage {
-        val mangasPage = coroutineScope {
-            val headers = Headers.Builder().apply {
-                add("Referer", "api.comick.fun/")
-                add("User-Agent", "Tachiyomi ${System.getProperty("http.agent")}")
-            }
-
-            // Comick extension populates the URL field with: '/comic/{hid}#'
-            val url = "https://api.comick.fun/v1.0${manga.url}".toHttpUrl()
-                .newBuilder()
-                .addQueryParameter("tachiyomi", "true")
-                .build()
-
-            val request = GET(url, headers.build())
-
-            val data = with(json) {
-                client.newCall(request).awaitSuccess()
-                    .parseAs<JsonObject>()
-            }
-
-            val recs = data["comic"]!!
-                .jsonObject["recommendations"]!!
-                .jsonArray
-                .map { it.jsonObject["relates"]!! }
-                .map { it.jsonObject }
-
-            MangasPage(
-                recs.map { rec ->
-                    SManga(
-                        title = rec["title"]!!.jsonPrimitive.content,
-                        url = "/comic/${rec["hid"]!!.jsonPrimitive.content}#",
-                        thumbnail_url = thumbnailBaseUrl + rec["md_covers"]!!
-                            .jsonArray
-                            .map { it.jsonObject["b2key"]!!.jsonPrimitive.content }
-                            .firstOrNull(),
-                        // Mark as uninitialized to force fetching missing metadata
-                        initialized = false,
-                    )
-                },
-                false,
-            )
+        // Derive the ComicK HID from the manga url ('/comic/{hid}') and return its recommendations.
+        val hid = manga.url.substringAfter("/comic/").substringBeforeLast("/").ifBlank {
+            return MangasPage(emptyList(), false)
         }
+        return MangasPage(getRecommendations(hid), false)
     }
 
     override suspend fun getRecsBySearch(search: String): List<SManga> {
