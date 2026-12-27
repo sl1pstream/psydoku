@@ -11,7 +11,6 @@ import exh.source.LOCAL_SOURCE_PACKAGE
 import exh.source.isEhBasedSource
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.flow.first
 import tachiyomi.domain.source.model.StubSource
 import tachiyomi.domain.source.service.SourceManager
 import tachiyomi.presentation.core.icons.FlagEmoji
