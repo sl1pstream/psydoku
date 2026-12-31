@@ -36,7 +36,7 @@ Signed test builds are built from this repository's `main` branch (`./gradlew as
 - Reading Recap: monthly/yearly recap stories on the Statistics page (auto-advancing pages you can save as images, swipe down to close), a 12-month chart and activity heatmap, backed by append-only per-session reading events.
 - Floating navigation bar (on by default, ported from Neiro): a pill tab bar that floats over the bottom edge with the selected tab's label shown only when it fits, plus an optional frosted-glass style with an adjustable blur level (Settings > Appearance).
 - Glass-themed toasts: when Floating navigation bar and Frosted glass navigation bar are on, Settings > Appearance gains a "Glass-themed toasts" toggle that renders toasts as a blurred frosted pill above the floating navigation bar with fade in/out and a border matching the frosted-glass navigation bar.
-- Global search language filter: a "Languages" chip next to Pinned, All and Has results opens a multi-select drop-down of the languages of your enabled sources (including Multi-language and Other). Excluded languages are not searched; with none selected, every language is searched.
+- Global search language filter: a "Languages" chip next to Pinned, All and Has results opens a multi-select drop-down of the languages of your enabled sources (including Multi-language and Other). Language names are shown in the device's language (e.g. "Japanese"). Excluded languages are not searched; with none selected, every language is searched.
 
 ### Komikku's unique features:
 - `Suggestions` automatically showing source-website's recommendations / suggestions / related to current entry for all sources.
