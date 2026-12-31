@@ -38,6 +38,7 @@ Signed test builds are built from this repository's `main` branch (`./gradlew as
 - Glass-themed toasts: when Floating navigation bar and Frosted glass navigation bar are on, Settings > Appearance gains a "Glass-themed toasts" toggle that renders toasts as a blurred frosted pill above the floating navigation bar with fade in/out and a border matching the frosted-glass navigation bar.
 - Global search language filter: a "Languages" chip next to Pinned, All and Has results opens a multi-select drop-down of the languages of your enabled sources (including Multi-language and Other). Language names are shown in the device's language with their flag emoji before the name (e.g. "🇯🇵 Japanese"). Excluded languages are not searched; with none selected, every language is searched.
 - Merged library titles now show their cover images, by forwarding the cover request to the source that owns the cover.
+- Downloaded chapters are recognized across more legacy directory name formats, including split scanlator/chapter sanitization and both filename preference settings.
 
 ### Komikku's unique features:
 - `Suggestions` automatically showing source-website's recommendations / suggestions / related to current entry for all sources.
