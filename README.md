@@ -35,7 +35,7 @@ Signed test builds are built from this repository's `main` branch (`./gradlew as
 - Global-search resilience fixes: a 30 s per-source deadline, a 100-result-per-source cap, and no database writes for cancelled searches.
 - Reading Recap: monthly/yearly recap stories on the Statistics page (auto-advancing pages you can save as images, swipe down to close), a 12-month chart and activity heatmap, backed by append-only per-session reading events.
 - Floating navigation bar (on by default, ported from Neiro): a pill tab bar that floats over the bottom edge with the selected tab's label shown only when it fits, plus an optional frosted-glass style with an adjustable blur level (Settings > Appearance).
-- Glass-themed toasts: when Floating navigation bar and Frosted glass navigation bar are on, Settings > Appearance gains a "Glass-themed toasts" toggle that renders toasts as a blurred frosted pill at the standard toast height, with fade in/out and no border.
+- Glass-themed toasts: when Floating navigation bar and Frosted glass navigation bar are on, Settings > Appearance gains a "Glass-themed toasts" toggle that renders toasts as a blurred frosted pill at the standard toast height with fade in/out and a border matching the frosted-glass navigation bar.
 
 ### Komikku's unique features:
 - `Suggestions` automatically showing source-website's recommendations / suggestions / related to current entry for all sources.
